@@ -1,10 +1,12 @@
+import { Routes, Route } from 'react-router-dom'
 import Board from './components/Board'
+import Login from './pages/Login'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <h1 className="p-4 text-2xl font-bold text-gray-800">Kanban Board</h1>
-      <Board />
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/board" element={<Board />} />
+    </Routes>
   )
 }
