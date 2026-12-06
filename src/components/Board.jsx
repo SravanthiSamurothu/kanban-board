@@ -9,15 +9,19 @@ import { STATUSES } from '../data/sampleTasks'
 import { moveTask } from '../store/tasksSlice'
 import { useWorkspaceTasks } from '../utils/useWorkspaceTasks'
 import { useRole } from '../utils/useRole'
+import { useRealtime } from '../utils/useRealtime'
 
 export default function Board() {
     const tasks = useWorkspaceTasks()
     const role = useRole()
+    const activeId = useSelector((state) => state.workspace.activeId)
     const workspace = useSelector((state) =>
         state.workspace.items.find((w) => w.id === state.workspace.activeId),
     )
     const dispatch = useDispatch()
     const [openTaskId, setOpenTaskId] = useState(null)
+
+    useRealtime(activeId)
 
     if (!workspace || !role) {
         return (

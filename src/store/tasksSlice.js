@@ -14,6 +14,15 @@ const tasksSlice = createSlice({
             ).length
             state.items.push(task)
         },
+        upsertTask(state, action) {
+            const task = action.payload
+            const index = state.items.findIndex((t) => t.id === task.id)
+            if (index === -1) {
+                state.items.push(task)
+            } else {
+                state.items[index] = { ...state.items[index], ...task }
+            }
+        },
         updateTask(state, action) {
             const index = state.items.findIndex((t) => t.id === action.payload.id)
             if (index !== -1) {
@@ -56,6 +65,12 @@ const tasksSlice = createSlice({
     },
 })
 
-export const { setTasks, addTask, updateTask, deleteTask, moveTask } =
-    tasksSlice.actions
+export const {
+    setTasks,
+    addTask,
+    upsertTask,
+    updateTask,
+    deleteTask,
+    moveTask,
+} = tasksSlice.actions
 export default tasksSlice.reducer
