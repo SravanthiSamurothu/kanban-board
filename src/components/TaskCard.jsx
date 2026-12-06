@@ -30,7 +30,7 @@ export default function TaskCard({ task, index, onOpen }) {
                         }`}
                 >
                     <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-medium text-gray-800">{task.title}</h3>
+                        <h3 className="break-words font-medium text-gray-800">{task.title}</h3>
                         <div className="flex items-center gap-2">
                             <span
                                 className={`rounded px-2 py-0.5 text-xs font-medium ${PRIORITY_STYLES[task.priority]}`}
