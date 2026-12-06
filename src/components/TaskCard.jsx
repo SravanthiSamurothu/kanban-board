@@ -1,25 +1,37 @@
+import { Draggable } from '@hello-pangea/dnd'
+
 const PRIORITY_STYLES = {
     High: 'bg-red-100 text-red-700',
     Medium: 'bg-yellow-100 text-yellow-700',
     Low: 'bg-green-100 text-green-700',
 }
 
-export default function TaskCard({ task }) {
+export default function TaskCard({ task, index }) {
     return (
-        <div className="rounded bg-white p-3 shadow-sm">
-            <div className="flex items-start justify-between gap-2">
-                <h3 className="font-medium text-gray-800">{task.title}</h3>
-                <span
-                    className={`rounded px-2 py-0.5 text-xs font-medium ${PRIORITY_STYLES[task.priority]}`}
+        <Draggable draggableId={task.id} index={index}>
+            {(provided, snapshot) => (
+                <div
+                    ref={provided.innerRef}
+                    {...provided.draggableProps}
+                    {...provided.dragHandleProps}
+                    className={`rounded bg-white p-3 shadow-sm ${snapshot.isDragging ? 'ring-2 ring-blue-400' : ''
+                        }`}
                 >
-                    {task.priority}
-                </span>
-            </div>
+                    <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-medium text-gray-800">{task.title}</h3>
+                        <span
+                            className={`rounded px-2 py-0.5 text-xs font-medium ${PRIORITY_STYLES[task.priority]}`}
+                        >
+                            {task.priority}
+                        </span>
+                    </div>
 
-            <div className="mt-2 flex items-center justify-between text-xs text-gray-500">
-                <span>{task.dueDate ? `Due: ${task.dueDate}` : 'No due date'}</span>
-                <span>{task.assignee}</span>
-            </div>
-        </div>
+                    <div className="mt-2 flex items-center justify-between text-xs text-gray-500">
+                        <span>{task.dueDate ? `Due: ${task.dueDate}` : 'No due date'}</span>
+                        <span>{task.assignee}</span>
+                    </div>
+                </div>
+            )}
+        </Draggable>
     )
 }
