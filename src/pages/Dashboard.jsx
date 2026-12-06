@@ -1,5 +1,7 @@
 import { useSelector } from 'react-redux'
 import { isOverdue } from '../utils/isOverdue'
+import CompletedLineChart from '../components/charts/CompletedLineChart'
+import AssigneePieChart from '../components/charts/AssigneePieChart'
 
 function StatCard({ label, value, color }) {
     return (
@@ -44,6 +46,11 @@ export default function Dashboard() {
                         style={{ width: `${percent}%` }}
                     />
                 </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <CompletedLineChart />
+                <AssigneePieChart />
             </div>
         </div>
     )
