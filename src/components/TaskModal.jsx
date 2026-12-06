@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { updateTask } from '../store/tasksSlice'
 import { PRIORITIES } from '../data/sampleTasks'
 import { useMembers } from '../utils/useMembers'
+import { sanitizeHtml } from '../utils/sanitizeHtml'
+import RichTextEditor from './RichTextEditor'
 
 export default function TaskModal({ taskId, onClose }) {
     const dispatch = useDispatch()
@@ -15,6 +17,7 @@ export default function TaskModal({ taskId, onClose }) {
     const [description, setDescription] = useState(task?.description || '')
     const [subtaskTitle, setSubtaskTitle] = useState('')
     const [commentText, setCommentText] = useState('')
+    const [saved, setSaved] = useState(false)
     const members = useMembers()
 
     if (!task) return null
@@ -23,7 +26,9 @@ export default function TaskModal({ taskId, onClose }) {
 
     const handleSaveDetails = () => {
         if (!title.trim()) return
-        save({ title: title.trim(), description })
+        save({ title: title.trim(), description: sanitizeHtml(description) })
+        setSaved(true)
+        setTimeout(() => setSaved(false), 1500)
     }
 
     const addSubtask = (e) => {
@@ -97,19 +102,16 @@ export default function TaskModal({ taskId, onClose }) {
                 <label className="mt-4 block text-sm font-medium text-gray-700">
                     Description
                 </label>
-                <textarea
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    rows={4}
-                    placeholder="Add details..."
-                    className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <button
-                    onClick={handleSaveDetails}
-                    className="mt-2 rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
-                >
-                    Save details
-                </button>
+                <RichTextEditor value={task.description} onChange={setDescription} />
+                <div className="mt-2 flex items-center gap-3">
+                    <button
+                        onClick={handleSaveDetails}
+                        className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+                    >
+                        Save details
+                    </button>
+                    {saved && <span className="text-sm text-green-600">Saved</span>}
+                </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
                     <div>
