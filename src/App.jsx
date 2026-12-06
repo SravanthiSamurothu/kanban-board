@@ -1,16 +1,10 @@
-import { useSelector } from 'react-redux'
+import Board from './components/Board'
 
 export default function App() {
-  const tasks = useSelector((state) => state.tasks.items)
-
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold text-blue-600">
-        Tailwind is working
-      </h1>
-      <p className="mt-2 text-gray-700">
-        Redux is working: {tasks.length} sample tasks loaded
-      </p>
+    <div className="min-h-screen bg-gray-50">
+      <h1 className="p-4 text-2xl font-bold text-gray-800">Kanban Board</h1>
+      <Board />
     </div>
   )
 }
