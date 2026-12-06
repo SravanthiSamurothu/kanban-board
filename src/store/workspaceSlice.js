@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 
 const workspaceSlice = createSlice({
     name: 'workspace',
-    initialState: { items: [] },
+    initialState: { items: [], activeId: null },
     reducers: {
         createWorkspace(state, action) {
             const { id, name, owner } = action.payload
@@ -11,6 +11,7 @@ const workspaceSlice = createSlice({
                 name,
                 members: [{ name: owner.name, email: owner.email, role: 'Admin' }],
             })
+            state.activeId = id
         },
         inviteMember(state, action) {
             const { workspaceId, email } = action.payload
@@ -26,8 +27,12 @@ const workspaceSlice = createSlice({
                 role: 'Member',
             })
         },
+        setActiveWorkspace(state, action) {
+            state.activeId = action.payload
+        },
     },
 })
 
-export const { createWorkspace, inviteMember } = workspaceSlice.actions
+export const { createWorkspace, inviteMember, setActiveWorkspace } =
+    workspaceSlice.actions
 export default workspaceSlice.reducer

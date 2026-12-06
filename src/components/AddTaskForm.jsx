@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { addTask } from '../store/tasksSlice'
 import { PRIORITIES } from '../data/sampleTasks'
 import { useMembers } from '../utils/useMembers'
@@ -7,6 +7,7 @@ import { useMembers } from '../utils/useMembers'
 export default function AddTaskForm() {
     const dispatch = useDispatch()
     const members = useMembers()
+    const activeId = useSelector((state) => state.workspace.activeId)
     const [title, setTitle] = useState('')
     const [priority, setPriority] = useState('Medium')
     const [dueDate, setDueDate] = useState('')
@@ -14,11 +15,12 @@ export default function AddTaskForm() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        if (!title.trim()) return
+        if (!title.trim() || !activeId) return
 
         dispatch(
             addTask({
                 id: crypto.randomUUID(),
+                workspaceId: activeId,
                 title: title.trim(),
                 description: '',
                 status: 'Pending',

@@ -1,4 +1,3 @@
-import { useSelector } from 'react-redux'
 import {
     PieChart,
     Pie,
@@ -7,11 +6,12 @@ import {
     Legend,
     ResponsiveContainer,
 } from 'recharts'
+import { useWorkspaceTasks } from '../../utils/useWorkspaceTasks'
 
 const COLORS = ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#9333ea', '#0891b2']
 
 export default function AssigneePieChart() {
-    const tasks = useSelector((state) => state.tasks.items)
+    const tasks = useWorkspaceTasks()
 
     const counts = {}
     tasks.forEach((t) => {

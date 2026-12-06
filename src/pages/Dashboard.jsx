@@ -1,5 +1,5 @@
-import { useSelector } from 'react-redux'
 import { isOverdue } from '../utils/isOverdue'
+import { useWorkspaceTasks } from '../utils/useWorkspaceTasks'
 import CompletedLineChart from '../components/charts/CompletedLineChart'
 import AssigneePieChart from '../components/charts/AssigneePieChart'
 
@@ -13,7 +13,7 @@ function StatCard({ label, value, color }) {
 }
 
 export default function Dashboard() {
-    const tasks = useSelector((state) => state.tasks.items)
+    const tasks = useWorkspaceTasks()
 
     const total = tasks.length
     const completed = tasks.filter((t) => t.status === 'Done').length

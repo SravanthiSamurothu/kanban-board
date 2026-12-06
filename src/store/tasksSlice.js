@@ -1,16 +1,17 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { sampleTasks } from '../data/sampleTasks'
 
 const tasksSlice = createSlice({
     name: 'tasks',
-    initialState: { items: sampleTasks },
+    initialState: { items: [] },
     reducers: {
         setTasks(state, action) {
             state.items = action.payload
         },
         addTask(state, action) {
             const task = action.payload
-            task.order = state.items.filter((t) => t.status === task.status).length
+            task.order = state.items.filter(
+                (t) => t.workspaceId === task.workspaceId && t.status === task.status,
+            ).length
             state.items.push(task)
         },
         updateTask(state, action) {
@@ -30,7 +31,12 @@ const tasksSlice = createSlice({
             const fromStatus = task.status
             const getColumn = (s) =>
                 state.items
-                    .filter((t) => t.status === s && t.id !== id)
+                    .filter(
+                        (t) =>
+                            t.workspaceId === task.workspaceId &&
+                            t.status === s &&
+                            t.id !== id,
+                    )
                     .sort((a, b) => a.order - b.order)
 
             const destColumn = getColumn(status)

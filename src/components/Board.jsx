@@ -1,16 +1,38 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
 import { DragDropContext } from '@hello-pangea/dnd'
 import Column from './Column'
 import AddTaskForm from './AddTaskForm'
 import TaskModal from './TaskModal'
 import { STATUSES } from '../data/sampleTasks'
 import { moveTask } from '../store/tasksSlice'
+import { useWorkspaceTasks } from '../utils/useWorkspaceTasks'
 
 export default function Board() {
-    const tasks = useSelector((state) => state.tasks.items)
+    const tasks = useWorkspaceTasks()
+    const activeId = useSelector((state) => state.workspace.activeId)
+    const workspace = useSelector((state) =>
+        state.workspace.items.find((w) => w.id === state.workspace.activeId),
+    )
     const dispatch = useDispatch()
     const [openTaskId, setOpenTaskId] = useState(null)
+
+    if (!activeId || !workspace) {
+        return (
+            <div className="mx-auto max-w-md p-6 text-center">
+                <p className="text-gray-600">
+                    Pick a workspace first. Every workspace has its own board.
+                </p>
+                <Link
+                    to="/workspace"
+                    className="mt-3 inline-block rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                >
+                    Go to Workspaces
+                </Link>
+            </div>
+        )
+    }
 
     const handleDragEnd = (result) => {
         const { destination, source, draggableId } = result
@@ -32,7 +54,12 @@ export default function Board() {
 
     return (
         <>
-            <AddTaskForm />
+            <h1 className="px-4 pt-4 text-xl font-bold text-gray-800">
+                {workspace.name}
+            </h1>
+            <div className="mt-3">
+                <AddTaskForm />
+            </div>
             <DragDropContext onDragEnd={handleDragEnd}>
                 <div className="grid grid-cols-1 gap-4 p-4 md:grid-cols-3">
                     {STATUSES.map((status) => (

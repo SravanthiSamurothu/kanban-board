@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { createWorkspace, inviteMember } from '../store/workspaceSlice'
+import {
+    createWorkspace,
+    inviteMember,
+    setActiveWorkspace,
+} from '../store/workspaceSlice'
 
 function WorkspaceCard({ workspace, currentUser }) {
     const dispatch = useDispatch()
@@ -33,6 +37,7 @@ function WorkspaceCard({ workspace, currentUser }) {
                 <h2 className="text-lg font-semibold text-gray-800">{workspace.name}</h2>
                 <Link
                     to="/board"
+                    onClick={() => dispatch(setActiveWorkspace(workspace.id))}
                     className="rounded bg-blue-600 px-3 py-1 text-sm font-medium text-white hover:bg-blue-700"
                 >
                     Open Board
@@ -51,8 +56,8 @@ function WorkspaceCard({ workspace, currentUser }) {
                         </span>
                         <span
                             className={`rounded px-2 py-0.5 text-xs font-medium ${m.role === 'Admin'
-                                ? 'bg-purple-100 text-purple-700'
-                                : 'bg-gray-100 text-gray-600'
+                                    ? 'bg-purple-100 text-purple-700'
+                                    : 'bg-gray-100 text-gray-600'
                                 }`}
                         >
                             {m.role}
@@ -81,7 +86,9 @@ function WorkspaceCard({ workspace, currentUser }) {
                     {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
                 </form>
             ) : (
-                <p className="mt-4 text-sm text-gray-400">Only an Admin can invite members.</p>
+                <p className="mt-4 text-sm text-gray-400">
+                    Only an Admin can invite members.
+                </p>
             )}
         </div>
     )
