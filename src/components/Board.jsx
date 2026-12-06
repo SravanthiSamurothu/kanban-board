@@ -8,21 +8,22 @@ import TaskModal from './TaskModal'
 import { STATUSES } from '../data/sampleTasks'
 import { moveTask } from '../store/tasksSlice'
 import { useWorkspaceTasks } from '../utils/useWorkspaceTasks'
+import { useRole } from '../utils/useRole'
 
 export default function Board() {
     const tasks = useWorkspaceTasks()
-    const activeId = useSelector((state) => state.workspace.activeId)
+    const role = useRole()
     const workspace = useSelector((state) =>
         state.workspace.items.find((w) => w.id === state.workspace.activeId),
     )
     const dispatch = useDispatch()
     const [openTaskId, setOpenTaskId] = useState(null)
 
-    if (!activeId || !workspace) {
+    if (!workspace || !role) {
         return (
             <div className="mx-auto max-w-md p-6 text-center">
                 <p className="text-gray-600">
-                    Pick a workspace first. Every workspace has its own board.
+                    Pick a workspace you belong to. Every workspace has its own board.
                 </p>
                 <Link
                     to="/workspace"
@@ -54,9 +55,17 @@ export default function Board() {
 
     return (
         <>
-            <h1 className="px-4 pt-4 text-xl font-bold text-gray-800">
-                {workspace.name}
-            </h1>
+            <div className="flex flex-wrap items-center gap-3 px-4 pt-4">
+                <h1 className="text-xl font-bold text-gray-800">{workspace.name}</h1>
+                <span
+                    className={`rounded px-2 py-0.5 text-xs font-medium ${role === 'Admin'
+                            ? 'bg-purple-100 text-purple-700'
+                            : 'bg-gray-200 text-gray-700'
+                        }`}
+                >
+                    You are {role}
+                </span>
+            </div>
             <div className="mt-3">
                 <AddTaskForm />
             </div>

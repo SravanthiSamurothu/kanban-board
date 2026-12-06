@@ -1,6 +1,8 @@
 import { useDispatch } from 'react-redux'
 import { Draggable } from '@hello-pangea/dnd'
 import { deleteTask } from '../store/tasksSlice'
+import { isOverdue } from '../utils/isOverdue'
+import { useRole } from '../utils/useRole'
 
 const PRIORITY_STYLES = {
     High: 'bg-red-100 text-red-700',
@@ -10,6 +12,9 @@ const PRIORITY_STYLES = {
 
 export default function TaskCard({ task, index, onOpen }) {
     const dispatch = useDispatch()
+    const role = useRole()
+    const isAdmin = role === 'Admin'
+    const overdue = isOverdue(task)
 
     const handleDelete = (e) => {
         e.stopPropagation()
@@ -26,8 +31,8 @@ export default function TaskCard({ task, index, onOpen }) {
                     {...provided.draggableProps}
                     {...provided.dragHandleProps}
                     onClick={() => onOpen(task.id)}
-                    className={`cursor-pointer rounded bg-white p-3 shadow-sm ${snapshot.isDragging ? 'ring-2 ring-blue-400' : ''
-                        }`}
+                    className={`cursor-pointer rounded bg-white p-3 shadow-sm ${overdue ? 'border-l-4 border-red-500' : ''
+                        } ${snapshot.isDragging ? 'ring-2 ring-blue-400' : ''}`}
                 >
                     <div className="flex items-start justify-between gap-2">
                         <h3 className="break-words font-medium text-gray-800">{task.title}</h3>
@@ -37,19 +42,24 @@ export default function TaskCard({ task, index, onOpen }) {
                             >
                                 {task.priority}
                             </span>
-                            <button
-                                onClick={handleDelete}
-                                aria-label="Delete task"
-                                className="text-gray-400 hover:text-red-600"
-                            >
-                                ✕
-                            </button>
+                            {isAdmin && (
+                                <button
+                                    onClick={handleDelete}
+                                    aria-label="Delete task"
+                                    className="text-gray-400 hover:text-red-600"
+                                >
+                                    ✕
+                                </button>
+                            )}
                         </div>
                     </div>
 
-                    <div className="mt-2 flex items-center justify-between text-xs text-gray-500">
-                        <span>{task.dueDate ? `Due: ${task.dueDate}` : 'No due date'}</span>
-                        <span>{task.assignee}</span>
+                    <div className="mt-2 flex items-center justify-between text-xs">
+                        <span className={overdue ? 'font-medium text-red-600' : 'text-gray-500'}>
+                            {task.dueDate ? `Due: ${task.dueDate}` : 'No due date'}
+                            {overdue && ' (Overdue)'}
+                        </span>
+                        <span className="text-gray-500">{task.assignee}</span>
                     </div>
                 </div>
             )}
