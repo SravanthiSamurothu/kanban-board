@@ -1,7 +1,7 @@
 import { Droppable } from '@hello-pangea/dnd'
 import TaskCard from './TaskCard'
 
-export default function Column({ status, tasks }) {
+export default function Column({ status, tasks, onOpen }) {
     return (
         <div className="rounded-lg bg-gray-100 p-3">
             <h2 className="mb-3 font-semibold text-gray-800">
@@ -18,7 +18,12 @@ export default function Column({ status, tasks }) {
                             }`}
                     >
                         {tasks.map((task, index) => (
-                            <TaskCard key={task.id} task={task} index={index} />
+                            <TaskCard
+                                key={task.id}
+                                task={task}
+                                index={index}
+                                onOpen={onOpen}
+                            />
                         ))}
                         {provided.placeholder}
                         {tasks.length === 0 && !snapshot.isDraggingOver && (
