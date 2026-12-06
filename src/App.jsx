@@ -1,14 +1,18 @@
 import { Routes, Route } from 'react-router-dom'
+import NavBar from './components/NavBar'
 import Board from './components/Board'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/board" element={<Board />} />
-    </Routes>
+    <div className="min-h-screen bg-gray-50">
+      <NavBar />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/board" element={<Board />} />
+      </Routes>
+    </div>
   )
 }
