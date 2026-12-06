@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../store/authSlice'
 
-export default function Navbar() {
+export default function NavBar() {
     const user = useSelector((state) => state.auth.user)
     const dispatch = useDispatch()
     const navigate = useNavigate()
@@ -24,6 +24,9 @@ export default function Navbar() {
                 </Link>
                 <Link to="/board" className="text-gray-600 hover:text-blue-600">
                     Board
+                </Link>
+                <Link to="/dashboard" className="text-gray-600 hover:text-blue-600">
+                    Dashboard
                 </Link>
                 <span className="text-gray-400">|</span>
                 <span className="text-gray-700">{user.name}</span>
