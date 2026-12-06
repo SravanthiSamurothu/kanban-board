@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateTask } from '../store/tasksSlice'
 import { PRIORITIES } from '../data/sampleTasks'
+import { useMembers } from '../utils/useMembers'
 
 export default function TaskModal({ taskId, onClose }) {
     const dispatch = useDispatch()
@@ -14,6 +15,7 @@ export default function TaskModal({ taskId, onClose }) {
     const [description, setDescription] = useState(task?.description || '')
     const [subtaskTitle, setSubtaskTitle] = useState('')
     const [commentText, setCommentText] = useState('')
+    const members = useMembers()
 
     if (!task) return null
 
@@ -137,6 +139,25 @@ export default function TaskModal({ taskId, onClose }) {
                             className="mt-1 w-full rounded border border-gray-300 px-2 py-2 text-sm"
                         />
                     </div>
+                </div>
+
+                <div className="mt-3">
+                    <label className="block text-sm font-medium text-gray-700">
+                        Assignee
+                    </label>
+                    <select
+                        value={task.assignee}
+                        onChange={(e) => save({ assignee: e.target.value })}
+                        className="mt-1 w-full rounded border border-gray-300 px-2 py-2 text-sm"
+                    >
+                        {[...new Set([task.assignee, ...members, 'Unassigned'])].map(
+                            (name) => (
+                                <option key={name} value={name}>
+                                    {name}
+                                </option>
+                            ),
+                        )}
+                    </select>
                 </div>
 
                 <h3 className="mt-5 text-sm font-medium text-gray-700">

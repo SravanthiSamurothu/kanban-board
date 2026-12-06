@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { addTask } from '../store/tasksSlice'
 import { PRIORITIES } from '../data/sampleTasks'
+import { useMembers } from '../utils/useMembers'
 
 export default function AddTaskForm() {
     const dispatch = useDispatch()
+    const members = useMembers()
     const [title, setTitle] = useState('')
     const [priority, setPriority] = useState('Medium')
     const [dueDate, setDueDate] = useState('')
+    const [assignee, setAssignee] = useState('Unassigned')
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -22,7 +25,7 @@ export default function AddTaskForm() {
                 priority,
                 dueDate: dueDate || null,
                 order: 0,
-                assignee: 'Unassigned',
+                assignee,
                 completedAt: null,
                 subtasks: [],
                 comments: [],
@@ -31,6 +34,7 @@ export default function AddTaskForm() {
         setTitle('')
         setDueDate('')
         setPriority('Medium')
+        setAssignee('Unassigned')
     }
 
     return (
@@ -44,6 +48,18 @@ export default function AddTaskForm() {
                 placeholder="New task title"
                 className="min-w-48 flex-1 rounded border border-gray-300 px-3 py-2 text-sm"
             />
+            <select
+                value={assignee}
+                onChange={(e) => setAssignee(e.target.value)}
+                className="rounded border border-gray-300 px-2 py-2 text-sm"
+            >
+                <option value="Unassigned">Unassigned</option>
+                {members.map((name) => (
+                    <option key={name} value={name}>
+                        {name}
+                    </option>
+                ))}
+            </select>
             <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
