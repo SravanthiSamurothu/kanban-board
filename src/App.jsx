@@ -3,6 +3,7 @@ import NavBar from './components/NavBar'
 import Board from './components/Board'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Workspace from './pages/Workspace'
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/workspace" element={<Workspace />} />
         <Route path="/board" element={<Board />} />
       </Routes>
     </div>
