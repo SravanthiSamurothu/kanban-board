@@ -26,3 +26,4 @@ dist-ssr
 .env
 server/.env
 kanban-board/
+kanban-board/
