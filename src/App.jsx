@@ -1,25 +1,16 @@
-import { useState } from "react"
-import "./App.css"
+import { useSelector } from 'react-redux'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const tasks = useSelector((state) => state.tasks.items)
 
   return (
-    <div className="App">
-      <h1>React + Vite Development Environment</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
+    <div className="p-6">
+      <h1 className="text-3xl font-bold text-blue-600">
+        Tailwind is working
+      </h1>
+      <p className="mt-2 text-gray-700">
+        Redux is working: {tasks.length} sample tasks loaded
       </p>
     </div>
   )
 }
-
-export default App
